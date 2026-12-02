@@ -1,11 +1,11 @@
 extends Area3D
 
-@export var stop_player_duration = 1
+@export var stop_player_duration: int = 1
 
 var triggered: bool = false
 var movement_tween: Tween
 
-@onready var gun_shot_sound = $GunShotAudioPlayer
+@onready var gun_shot_sound: AudioStreamPlayer3D = $GunShotAudioPlayer
 
 
 func _on_body_entered(body: Node3D) -> void:
@@ -21,7 +21,7 @@ func _on_body_entered(body: Node3D) -> void:
 
 
 func _stop_player_smoothly(duration: float) -> void:
-	var player = get_tree().get_first_node_in_group("player")
+	var player: Node = get_tree().get_first_node_in_group("player")
 	player.set_state(Player.State.IN_DIALOGUE)
 	if movement_tween:
 		movement_tween.kill()
