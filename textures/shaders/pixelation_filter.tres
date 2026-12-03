@@ -3,5 +3,5 @@
 [ext_resource type="Shader" uid="uid://7hq6elcvnhu" path="res://textures/shaders/pixelation_filter.gdshader" id="1_idbf5"]
 
 [resource]
-render_priority = 0
+render_priority = -1
 shader = ExtResource("1_idbf5")
