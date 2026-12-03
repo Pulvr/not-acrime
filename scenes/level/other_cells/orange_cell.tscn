@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://b2n8kny62y5i3" path="res://textures/materials/plant_dirt.tres" id="12_di16e"]
 [ext_resource type="PackedScene" uid="uid://ca3y0bmawyvii" path="res://scenes/level/other_cells/window.tscn" id="13_ejt3m"]
 [ext_resource type="Material" uid="uid://cgq2u0biyg0qs" path="res://textures/materials/plant_greens.tres" id="13_kvrnq"]
+[ext_resource type="AudioStream" uid="uid://bvtf6lha4ciwx" path="res://sounds/sfx/nac-sfx-lvl1-lamp-on.ogg" id="15_q8cea"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ejt3m"]
 size = Vector3(0.5120239, 0.7938843, 0.16229248)
@@ -124,12 +125,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1748447, 0, 0)
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -3.85431, 0.099999905, -1.022383)
 
 [node name="Sink" parent="." unique_id=548424249 instance=ExtResource("8_buyuy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9019265, 1, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9019265, 1.5031664, 1)
 
-[node name="CellDoor" type="StaticBody3D" parent="." unique_id=804854661 node_paths=PackedStringArray("door_mesh_node") groups=["interactable"]]
+[node name="CellDoor" type="StaticBody3D" parent="." unique_id=804854661 node_paths=PackedStringArray("door_mesh_node", "door_collider_body") groups=["interactable"]]
 script = ExtResource("5_0onkk")
+open_angle_degrees = 53.0
 start_delay = 0.5
 door_mesh_node = NodePath("CellDoor")
+door_collider_body = NodePath("DummyBodyForDoorCollider")
 
 [node name="CellDoor" parent="CellDoor" unique_id=1660964143 instance=ExtResource("4_h6bfm")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.022884, 0.100687265, 4.9006305)
@@ -138,7 +141,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.02
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7740068, 2.0952954, 4.895767)
 shape = SubResource("BoxShape3D_ejt3m")
 
-[node name="DummyBodyForDoorCollider" type="StaticBody3D" parent="CellDoor" unique_id=296113003]
+[node name="DummyBodyForDoorCollider" type="AnimatableBody3D" parent="CellDoor" unique_id=1094096064]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CellDoor/DummyBodyForDoorCollider" unique_id=775880111]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.7452044, 2.001377, 4.9006786)
@@ -192,3 +195,10 @@ shape = SubResource("CylinderShape3D_ejt3m")
 
 [node name="Window" parent="." unique_id=739890696 instance=ExtResource("13_ejt3m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71576667, -2.1413045)
+
+[node name="LampSoundCellOrange" type="AudioStreamPlayer3D" parent="." unique_id=1116999672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22762108, 3.9846072, 1.5307674)
+stream = ExtResource("15_q8cea")
+volume_db = -16.327
+autoplay = true
+bus = &"Prison Reverb"

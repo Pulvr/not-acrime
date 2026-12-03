@@ -21,18 +21,25 @@ var is_animation_running: bool = false
 
 var _door_tween: Tween
 var _audio_player: AudioStreamPlayer3D
-var _door_collision_shape: CollisionShape3D
 var _initial_mesh_rot_y: float = 0.0
-var _initial_collider_rot_y: float = 0.0
+var _initial_collider_basis: Basis = Basis.IDENTITY
+var _initial_collider_pos: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
 	if door_mesh_node == null:
 		door_mesh_node = get_node_or_null("CellDoor") as Node3D
+		
 	if door_collider_body == null:
 		door_collider_body = get_node_or_null("DummyBodyForDoorCollider") as Node3D
+		
 	if door_mesh_node != null:
 		_initial_mesh_rot_y = door_mesh_node.rotation.y
+		
+	if door_collider_body != null:
+		_initial_collider_basis = door_collider_body.basis
+		_initial_collider_pos = door_collider_body.position
+		
 	if open_sound != null:
 		_audio_player = AudioStreamPlayer3D.new()
 		_audio_player.stream = open_sound
@@ -72,56 +79,71 @@ func open_door() -> void:
 	if is_open or is_animation_running:
 		return
 	is_animation_running = true
+	
 	if _audio_player != null:
 		_audio_player.play()
+		
 	if start_delay > 0.0:
 		await get_tree().create_timer(start_delay).timeout
 		if not is_inside_tree():
 			return
 
 	var angle_delta: float = deg_to_rad(open_angle_degrees) * float(swing_direction)
-	var target_mesh_rot_y: float = _initial_mesh_rot_y + angle_delta
-	_animate_door(target_mesh_rot_y)
+	_animate_door(angle_delta)
 
 
 func disable_lock_collider() -> void:
-	for child in get_children():
+	for child: Node in get_children():
 		if child.is_in_group("door"):
 			child.set_deferred("disabled", true)
 
 
-func play_animation():
+func play_animation() -> void:
 	is_animation_running = true
-	for child in get_children():
-		if child.is_in_group("door"):
-			child.set_deferred("disabled", true)
-		if child.name == "AnimationPlayer":
-			for animation in child.get_animation_list():
+	for child: Node in get_children():
+		#if child.is_in_group("door"):
+			#child.set_deferred("disabled", true)
+		if child is AnimationPlayer:
+			for animation: StringName in child.get_animation_list():
 				child.play(animation)
 				await child.animation_finished
-				is_animation_running = false
+	is_animation_running = false
+	is_open = true
 
 
-func _animate_door(target_mesh_rot_y: float) -> void:
+func _animate_door(angle_delta: float) -> void:
 	if _door_tween != null and _door_tween.is_valid():
 		_door_tween.kill()
+		
 	if door_mesh_node == null and door_collider_body == null:
 		_on_door_tween_finished()
 		return
 
 	_door_tween = create_tween()
+	_door_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_door_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_door_tween.tween_property(
-		door_mesh_node,
-		"rotation:y",
-		target_mesh_rot_y,
-		animation_duration,
-	)
+	_door_tween.tween_method(_apply_door_rotation, 0.0, angle_delta, animation_duration)
 	_door_tween.finished.connect(_on_door_tween_finished, CONNECT_ONE_SHOT)
 
 
+func _apply_door_rotation(angle_delta: float) -> void:
+	if door_mesh_node != null:
+		door_mesh_node.rotation.y = _initial_mesh_rot_y + angle_delta
+		
+	if door_collider_body != null:
+		var pivot_pos: Vector3 = (
+			door_mesh_node.position if door_mesh_node != null else _initial_collider_pos
+		)
+		var delta_basis: Basis = Basis(Vector3.UP, angle_delta)
+		var offset: Vector3 = _initial_collider_pos - pivot_pos
+		door_collider_body.transform = Transform3D(
+			delta_basis * _initial_collider_basis,
+			pivot_pos + delta_basis * offset,
+		)
+
+
 func _on_door_tween_finished() -> void:
-	_disable_door_collider()
+	#_disable_door_collider()
 	is_animation_running = false
 	is_open = true
 
@@ -129,6 +151,7 @@ func _on_door_tween_finished() -> void:
 func _disable_door_collider() -> void:
 	if door_collider_body == null:
 		return
+		
 	if door_collider_body is CollisionShape3D:
 		door_collider_body.set_deferred("disabled", true)
 		return

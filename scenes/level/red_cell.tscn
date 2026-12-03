@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://c2j824wcbaxan" path="res://scenes/level/cell_assets/letter.tscn" id="13_iw8i2"]
 [ext_resource type="PackedScene" uid="uid://c0lxytaeoy544" path="res://models/desk_lamp.glb" id="14_iw8i2"]
 [ext_resource type="Script" uid="uid://cwb7wk1dww1wy" path="res://scenes/level/cell_assets/letter.gd" id="14_owmyw"]
+[ext_resource type="AudioStream" uid="uid://bvtf6lha4ciwx" path="res://sounds/sfx/nac-sfx-lvl1-lamp-on.ogg" id="15_sk5ru"]
 
 [node name="RedCell" type="Node3D" unique_id=930626341]
 
@@ -53,3 +54,10 @@ script = ExtResource("14_owmyw")
 
 [node name="DeskLamp" parent="." unique_id=1071635935 instance=ExtResource("14_iw8i2")]
 transform = Transform3D(-0.76495516, 0, -0.64408356, 0, 1, 0, 0.64408356, 0, -0.76495516, 2.3623502, 1.6451895, 2.502836)
+
+[node name="LampSoundCellRed" type="AudioStreamPlayer3D" parent="." unique_id=41465791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9846072, 0)
+stream = ExtResource("15_sk5ru")
+volume_db = -16.327
+autoplay = true
+bus = &"Prison Reverb"

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bwydqnnjb3cfv" path="res://scenes/level/cell_assets/usable_sink.tscn" id="6_sdd24"]
 [ext_resource type="PackedScene" uid="uid://cfwklur56h5xj" path="res://models/cell_bars.glb" id="7_fah78"]
 [ext_resource type="PackedScene" uid="uid://ccgmst8510vwd" path="res://models/cell_door.glb" id="8_08uji"]
+[ext_resource type="AudioStream" uid="uid://bvtf6lha4ciwx" path="res://sounds/sfx/nac-sfx-lvl1-lamp-on.ogg" id="9_vg21k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qt20n"]
 size = Vector3(6, 0.2, 10)
@@ -104,3 +105,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.49
 
 [node name="CellDoor" parent="." unique_id=1660964143 groups=["door"] instance=ExtResource("8_08uji")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.015695, 0, -4.918)
+
+[node name="LampSoundCell" type="AudioStreamPlayer3D" parent="." unique_id=1653342255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0008607507, 3.9846072, 0.06380722)
+stream = ExtResource("9_vg21k")
+volume_db = -16.327
+autoplay = true
+bus = &"Prison Reverb"
