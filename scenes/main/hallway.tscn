@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://nglt6fssvyda" path="res://scenes/main/key_box.tscn" id="23_cear2"]
 [ext_resource type="PackedScene" uid="uid://bpcv6qr1m0las" path="res://scenes/main/security_cameras.tscn" id="24_enka8"]
 [ext_resource type="PackedScene" uid="uid://bbh22n4d61qy4" path="res://scenes/level/drone/drone_crashed.tscn" id="25_cear2"]
+[ext_resource type="PackedScene" uid="uid://dagii07b1r7x2" path="res://scenes/level/next_area_door.tscn" id="26_n7x2n"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kdg7e"]
 size = Vector3(80.82139, 0.19, 54.996872)
@@ -790,7 +791,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.900126, 2.5842257, 16.868
 curve = SubResource("Curve3D_sjh2e")
 
 [node name="DronePathFollow" type="PathFollow3D" parent="DronePath3D" unique_id=1229399425]
-transform = Transform3D(0.99958026, 0, -0.028742379, 0, 0.9999961, 0, 0.028742358, 0, 0.999581, 1.7603168, -0.24000001, 0.076963425)
+transform = Transform3D(0.9995798, 0, -0.028742366, 0, 0.9999961, 0, 0.028742343, 0, 0.9995805, 1.7603168, -0.24000001, 0.076963425)
 rotation_mode = 2
 script = ExtResource("7_w1ksv")
 
@@ -882,5 +883,38 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -24.
 transform = Transform3D(0.46722606, 0.21907333, -0.8565667, -0.2634287, 0.95930743, 0.10165925, 0.84398186, 0.17814639, 0.5059235, -44.27751, 0.30476826, -10.585311)
 visible = false
 
+[node name="NextAreaDoor" parent="." unique_id=1838256487 groups=["interactable"] instance=ExtResource("26_n7x2n")]
+transform = Transform3D(-0.0039444305, 0, -0.9999922, 0, 1, 0, 0.9999922, 0, -0.0039444305, 9.777737, 0.1134568, 0.32811308)
+script = ExtResource("16_lgya0")
+
+[node name="Door" parent="NextAreaDoor" index="0" unique_id=1263594068]
+transform = Transform3D(-8.596367e-08, 0, 0.72111547, 0, 0.7211155, 0, -0.72111547, 0, -8.596367e-08, -0.89147985, 0, -2.3841858e-07)
+material_override = ExtResource("9_pqgbl")
+
+[node name="NextAreaColliderBucket" type="StaticBody3D" parent="NextAreaDoor/Door" index="2" unique_id=1912536515]
+
+[node name="CollisionShape3D" parent="NextAreaDoor/Door/NextAreaColliderBucket" index="0"]
+transform = Transform3D(0, 0, -1.3867403, 0, 1.3867403, 0, 1.3867403, 0, 0, -0.013373375, 1.6524674, -0.56119394)
+shape = SubResource("BoxShape3D_5op37")
+
+[node name="CollisionShapeDoor" parent="NextAreaDoor/Door/NextAreaColliderBucket" index="1"]
+transform = Transform3D(0, 0, -1.3867403, 0, 1.3867403, 0, 1.3867403, 0, 0, -0.013373375, 1.6524674, 1.2314372)
+shape = SubResource("BoxShape3D_wsw4h")
+
+[node name="DoorFrameWall" parent="NextAreaDoor" index="1" unique_id=489835283]
+material_override = ExtResource("2_sjh2e")
+
+[node name="CollisionShapeButton" type="CollisionShape3D" parent="NextAreaDoor" unique_id=1364503066 groups=["door"]]
+transform = Transform3D(1.0000004, 0, 4.656613e-10, 0, 1.0000002, 0, -4.656613e-10, 0, 1.0000004, 0.79762864, 1.5559015, 0.063949585)
+shape = SubResource("BoxShape3D_6n7um")
+
+[node name="RightColliderBucket" type="StaticBody3D" parent="NextAreaDoor" unique_id=529343931]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="NextAreaDoor/RightColliderBucket" unique_id=1456396527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2942276, 1.1916199, 0.009643555)
+shape = SubResource("BoxShape3D_5op37")
+
 [connection signal="body_entered" from="PlayerTriggerzone" to="PlayerTriggerzone" method="_on_body_entered"]
 [connection signal="player_detected" from="DronePath3D/DronePathFollow/Drone" to="DronePath3D/DronePathFollow" method="_on_drone_player_detected"]
+
+[editable path="NextAreaDoor"]
