@@ -101,8 +101,6 @@ func disable_lock_collider() -> void:
 func play_animation() -> void:
 	is_animation_running = true
 	for child: Node in get_children():
-		#if child.is_in_group("door"):
-			#child.set_deferred("disabled", true)
 		if child is AnimationPlayer:
 			for animation: StringName in child.get_animation_list():
 				child.play(animation)
