@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b745sxbwvmc88"]
+
+[ext_resource type="PackedScene" uid="uid://byfttqe6uqlgh" path="res://models/next_area_door.glb" id="1_wvd2x"]
+
+[node name="NextAreaDoor" type="Node3D" unique_id=1462688809]
+
+[node name="next_area_door" parent="." unique_id=613854621 instance=ExtResource("1_wvd2x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043747425, 0, -0.003493309)

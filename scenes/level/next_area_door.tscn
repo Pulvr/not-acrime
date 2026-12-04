@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dagii07b1r7x2"]
+
+[ext_resource type="PackedScene" uid="uid://byfttqe6uqlgh" path="res://models/next_area_door.glb" id="1_ujylq"]
+[ext_resource type="Texture2D" uid="uid://d22ykw6feriky" path="res://models/cell_door1_full-resolution-pixelated(3).png" id="2_dn32j"]
+
+[node name="NextAreaDoor" unique_id=1838256487 instance=ExtResource("1_ujylq")]
+
+[node name="KeyholeInside" type="Sprite3D" parent="Door" parent_id_path=PackedInt32Array(1263594068) index="0" unique_id=943857480]
+transform = Transform3D(1.0000004, 0, 0, 0, 0.00917431, 0, 0, 0, 0.010596378, -0.038049556, 2.1631734, 2.253007)
+axis = 0
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_dn32j")
+
+[node name="KeyholeOutside" type="Sprite3D" parent="Door" parent_id_path=PackedInt32Array(1263594068) index="1" unique_id=474262796]
+transform = Transform3D(1.0000004, 0, -1.110223e-16, 0, 0.009174312, 0, 0, 0, 0.01059638, 0.038524322, 2.163174, 2.253007)
+axis = 0
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_dn32j")
