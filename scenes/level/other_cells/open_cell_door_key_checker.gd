@@ -29,17 +29,17 @@ var _initial_collider_pos: Vector3 = Vector3.ZERO
 func _ready() -> void:
 	if door_mesh_node == null:
 		door_mesh_node = get_node_or_null("CellDoor") as Node3D
-		
+
 	if door_collider_body == null:
 		door_collider_body = get_node_or_null("DummyBodyForDoorCollider") as Node3D
-		
+
 	if door_mesh_node != null:
 		_initial_mesh_rot_y = door_mesh_node.rotation.y
-		
+
 	if door_collider_body != null:
 		_initial_collider_basis = door_collider_body.basis
 		_initial_collider_pos = door_collider_body.position
-		
+
 	if open_sound != null:
 		_audio_player = AudioStreamPlayer3D.new()
 		_audio_player.stream = open_sound
@@ -50,7 +50,7 @@ func _ready() -> void:
 func interact() -> void:
 	if is_open or is_animation_running:
 		return
-		
+
 	if (
 		Dialogic.VAR.get("item_strings").get("item_in_hand") == "Blue Key"
 		and get_parent().name == "BlueCell"
@@ -79,10 +79,10 @@ func open_door() -> void:
 	if is_open or is_animation_running:
 		return
 	is_animation_running = true
-	
+
 	if _audio_player != null:
 		_audio_player.play()
-		
+
 	if start_delay > 0.0:
 		await get_tree().create_timer(start_delay).timeout
 		if not is_inside_tree():
@@ -112,7 +112,7 @@ func play_animation() -> void:
 func _animate_door(angle_delta: float) -> void:
 	if _door_tween != null and _door_tween.is_valid():
 		_door_tween.kill()
-		
+
 	if door_mesh_node == null and door_collider_body == null:
 		_on_door_tween_finished()
 		return
@@ -127,7 +127,7 @@ func _animate_door(angle_delta: float) -> void:
 func _apply_door_rotation(angle_delta: float) -> void:
 	if door_mesh_node != null:
 		door_mesh_node.rotation.y = _initial_mesh_rot_y + angle_delta
-		
+
 	if door_collider_body != null:
 		var pivot_pos: Vector3 = (
 			door_mesh_node.position if door_mesh_node != null else _initial_collider_pos
@@ -149,7 +149,7 @@ func _on_door_tween_finished() -> void:
 func _disable_door_collider() -> void:
 	if door_collider_body == null:
 		return
-		
+
 	if door_collider_body is CollisionShape3D:
 		door_collider_body.set_deferred("disabled", true)
 		return
