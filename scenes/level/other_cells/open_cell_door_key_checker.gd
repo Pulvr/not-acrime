@@ -1,5 +1,7 @@
 extends StaticBody3D
 
+@onready var player: Node = get_tree().get_first_node_in_group("player")
+
 @export_category("Door Animation")
 
 @export_group("Movement")
@@ -56,26 +58,32 @@ func interact() -> void:
 		and get_parent().name == "BlueCell"
 	):
 		Dialogic.VAR.characters.blue.door_opened = true
+		player.inventory.remove_item("Blue Key")
+		Dialogic.start("blue_key_removed_timeline")
 		disable_lock_collider()
-		open_door()
+		open_cell_door()
 
 	if (
 		Dialogic.VAR.get("item_strings").get("item_in_hand") == "Orange Key"
 		and get_parent().name == "OrangeCell"
 	):
 		Dialogic.VAR.characters.orange.door_opened = true
+		player.inventory.remove_item("Orange Key")
+		Dialogic.start("orange_key_removed_timeline")
 		disable_lock_collider()
-		open_door()
+		open_cell_door()
 
 	if (
 		Dialogic.VAR.get("item_strings").get("item_in_hand") == "Gate Key"
 		and get_parent().name == "Hallway"
 	):
+		player.inventory.remove_item("Gate Key")
+		Dialogic.start("gate_key_removed_timeline")
 		disable_lock_collider()
-		play_animation()
+		open_gate_door()
 
 
-func open_door() -> void:
+func open_cell_door() -> void:
 	if is_open or is_animation_running:
 		return
 	is_animation_running = true
@@ -92,13 +100,7 @@ func open_door() -> void:
 	_animate_door(angle_delta)
 
 
-func disable_lock_collider() -> void:
-	for child: Node in get_children():
-		if child.is_in_group("door"):
-			child.set_deferred("disabled", true)
-
-
-func play_animation() -> void:
+func open_gate_door() -> void:
 	is_animation_running = true
 	for child: Node in get_children():
 		if child is AnimationPlayer:
@@ -107,6 +109,12 @@ func play_animation() -> void:
 				await child.animation_finished
 	is_animation_running = false
 	is_open = true
+
+
+func disable_lock_collider() -> void:
+	for child: Node in get_children():
+		if child.is_in_group("door"):
+			child.set_deferred("disabled", true)
 
 
 func _animate_door(angle_delta: float) -> void:
@@ -141,18 +149,5 @@ func _apply_door_rotation(angle_delta: float) -> void:
 
 
 func _on_door_tween_finished() -> void:
-	#_disable_door_collider()
 	is_animation_running = false
 	is_open = true
-
-
-func _disable_door_collider() -> void:
-	if door_collider_body == null:
-		return
-
-	if door_collider_body is CollisionShape3D:
-		door_collider_body.set_deferred("disabled", true)
-		return
-	for child: Node in door_collider_body.get_children():
-		if child is CollisionShape3D:
-			child.set_deferred("disabled", true)

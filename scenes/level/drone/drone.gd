@@ -5,7 +5,10 @@ signal player_detected
 
 enum DroneState { DETECTING, STOPPED }
 
+@export var delete_drone_wait_time: int
+
 var current_state: DroneState = DroneState.DETECTING
+var timer: Timer
 
 @onready var shape_cast: ShapeCast3D = $PlayerDetectorShape
 @onready var detect_player: AudioStreamPlayer3D = $DetectedPlayer
@@ -13,6 +16,11 @@ var current_state: DroneState = DroneState.DETECTING
 
 func _ready() -> void:
 	Dialogic.signal_event.connect(_on_dialogic_signal)
+	#define Timer on ready, so it can later delete the drone
+	timer = Timer.new()
+	add_child(timer)
+	timer.wait_time = delete_drone_wait_time
+	timer.timeout.connect(_on_timeout)
 
 
 func _physics_process(_delta: float) -> void:
@@ -40,7 +48,11 @@ func _on_player_detected() -> void:
 
 func _on_dialogic_signal(argument: String) -> void:
 	if argument == "delete_drone":
-		var drone_crashed = get_parent().get_parent().get_parent().get_node("DroneCrashed")
+		var drone_crashed: Node = get_parent().get_parent().get_parent().get_node("DroneCrashed")
 		drone_crashed.visible = true
 		drone_crashed.get_child(0).set_deferred("disabled", false)
-		get_parent().get_parent().queue_free()
+		timer.start()
+
+
+func _on_timeout() -> void:
+	get_parent().get_parent().queue_free()  #delete the roaming drone after timer stops
