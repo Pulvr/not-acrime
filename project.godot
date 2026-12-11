@@ -35,12 +35,15 @@ directories/dch_directory={
 "char_red": "res://resources/dialog/character/char_red.dch"
 }
 directories/dtl_directory={
+"blue_key_removed_timeline": "res://resources/dialog/hints/blue_key_removed_timeline.dtl",
 "blue_timeline": "res://resources/dialog/character/blue_timeline.dtl",
 "cell_lock_timeline": "res://resources/dialog/timeline/cell_lock_timeline.dtl",
 "cellmate": "res://resources/dialog/character/char_red_timeline.dtl",
 "door_lock_minigame_failed_timeline": "res://resources/dialog/timeline/door_lock_minigame_failed_timeline.dtl",
 "drone_detect_timeline": "res://resources/dialog/hints/drone_detect_timeline.dtl",
+"gate_key_removed_timeline": "res://resources/dialog/hints/gate_key_removed_timeline.dtl",
 "item_received_timeline": "res://resources/dialog/hints/item_received_timeline.dtl",
+"orange_key_removed_timeline": "res://resources/dialog/hints/orange_key_removed_timeline.dtl",
 "orange_timeline": "res://resources/dialog/character/orange_timeline.dtl",
 "pillow_timeline": "res://resources/dialog/hints/pillow_timeline.dtl",
 "rusty_key_removed_timeline": "res://resources/dialog/hints/rusty_key_removed_timeline.dtl",

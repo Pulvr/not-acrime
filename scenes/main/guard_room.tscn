@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://drs2m4ik8fcr6" path="res://resources/decals/DrawerGameRules.png" id="16_dv7lv"]
 [ext_resource type="Script" uid="uid://blkb8uhy8pktm" path="res://scenes/main/drawergame_rules.gd" id="16_p4wke"]
 [ext_resource type="AudioStream" uid="uid://bvtf6lha4ciwx" path="res://sounds/sfx/nac-sfx-lvl1-lamp-on.ogg" id="20_elxre"]
+[ext_resource type="PackedScene" uid="uid://m8y32kuuaull" path="res://models/cell_stool.glb" id="21_03f6i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2at7u"]
 albedo_color = Color(0.5370987, 0.5370987, 0.5370987, 1)
@@ -73,6 +74,8 @@ size = Vector2(0.9, 1.16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_elxre"]
 size = Vector3(0.92318356, 1.2012597, 0.06)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_03f6i"]
 
 [node name="GuardRoom" type="Node3D" unique_id=1152577038]
 
@@ -130,7 +133,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9602947, 0.82301104, -0.67
 [node name="office_table" parent="OfficeTable" unique_id=2002259295 instance=ExtResource("5_nrcoj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7163868, 0)
 
-[node name="Drawer" parent="OfficeTable/office_table" index="0" unique_id=2048315762]
+[node name="Drawer" parent="OfficeTable/office_table" index="0" unique_id=1930903662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011386818, 0, 0)
 material_override = ExtResource("6_1ni5n")
 
@@ -158,26 +161,26 @@ mesh = ExtResource("9_1ni5n")
 transform = Transform3D(1, 1.3835602e-12, 4.7967174e-14, -1.3835604e-12, 1, 3.993611e-06, -4.7961648e-14, -3.993611e-06, 1, 0.39628625, 0.13603187, -0.16741967)
 shape = SubResource("BoxShape3D_dv7lv")
 
-[node name="DrawerCase" parent="OfficeTable/office_table" index="1" unique_id=1249713560]
+[node name="DrawerCase" parent="OfficeTable/office_table" index="1" unique_id=1439315657]
 material_override = ExtResource("6_1ni5n")
 
-[node name="DrawerGame" parent="OfficeTable/office_table" index="2" unique_id=943578654]
+[node name="DrawerGame" parent="OfficeTable/office_table" index="2" unique_id=1969569023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011386818, 0, 0)
 material_override = ExtResource("7_dv7lv")
 
-[node name="LegsLeft" parent="OfficeTable/office_table" index="3" unique_id=1715293273]
+[node name="LegsLeft" parent="OfficeTable/office_table" index="3" unique_id=1224629963]
 material_override = ExtResource("8_fqvmo")
 
-[node name="LegsMid" parent="OfficeTable/office_table" index="4" unique_id=1840137946]
+[node name="LegsMid" parent="OfficeTable/office_table" index="4" unique_id=1428689062]
 material_override = ExtResource("8_fqvmo")
 
-[node name="LegsRight" parent="OfficeTable/office_table" index="5" unique_id=269458663]
+[node name="LegsRight" parent="OfficeTable/office_table" index="5" unique_id=404856834]
 material_override = ExtResource("8_fqvmo")
 
-[node name="Plate" parent="OfficeTable/office_table" index="6" unique_id=1836504185]
+[node name="Plate" parent="OfficeTable/office_table" index="6" unique_id=1030313721]
 material_override = ExtResource("6_1ni5n")
 
-[node name="AnimationPlayer" parent="OfficeTable/office_table" index="7" unique_id=1587010330]
+[node name="AnimationPlayer" parent="OfficeTable/office_table" index="7" unique_id=635237046]
 speed_scale = 1.2
 
 [node name="DrawerSoundPlayer" type="AudioStreamPlayer3D" parent="OfficeTable/office_table" unique_id=1151162373]
@@ -212,5 +215,15 @@ stream = ExtResource("20_elxre")
 volume_db = -16.327
 autoplay = true
 bus = &"Prison Reverb"
+
+[node name="cell_stool" parent="." unique_id=1614853318 instance=ExtResource("21_03f6i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9905491, 0, -1.303999)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="cell_stool" unique_id=1172040635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.654614, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cell_stool/StaticBody3D" unique_id=427693837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053833008, 0)
+shape = SubResource("SphereShape3D_03f6i")
 
 [editable path="OfficeTable/office_table"]
