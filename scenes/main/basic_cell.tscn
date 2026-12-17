@@ -123,12 +123,14 @@ off_tube_material = ExtResource("12_fah78")
 [node name="BasicCellLight1" type="OmniLight3D" parent="CellLightRig" unique_id=1039804835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
 light_color = Color(1.3319168, 1.3528494, 1.3528494, 1)
+light_specular = 0.1
 shadow_enabled = true
 shadow_blur = 10.0
 
 [node name="BasicCellLight2" type="OmniLight3D" parent="CellLightRig" unique_id=1258870495]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4)
 light_color = Color(1.3319168, 1.3528494, 1.3528494, 1)
+light_specular = 0.1
 shadow_enabled = true
 shadow_blur = 10.0
 
