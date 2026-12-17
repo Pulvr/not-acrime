@@ -10,8 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://t6s5infr0a83" path="res://scenes/main/basic_cell_wide.tscn" id="6_6ypec"]
 [ext_resource type="PackedScene" uid="uid://yrdjygai8741" path="res://scenes/level/drone/drone.tscn" id="7_sjh2e"]
 [ext_resource type="Script" uid="uid://balj0akdq0t5f" path="res://scenes/level/drone/drone_path_follow.gd" id="7_w1ksv"]
+[ext_resource type="AudioStream" uid="uid://b0jsxkj7xr7sc" path="res://sounds/sfx/nac-sfx-lvl1-lamp-flacker-1.ogg" id="8_clapa"]
+[ext_resource type="Script" uid="uid://vj034upfk05n" path="res://scenes/main/flicker_profile.gd" id="9_paav0"]
 [ext_resource type="PackedScene" uid="uid://diy0ro2ukpdjn" path="res://scenes/level/hallway_scenes/drone_hallway_button_door.tscn" id="11_6n7um"]
 [ext_resource type="PackedScene" uid="uid://bpcpu40yanr83" path="res://scenes/level/hallway_scenes/next_area_door.tscn" id="12_haiwu"]
+[ext_resource type="Script" uid="uid://d2ploktm0ivk6" path="res://scenes/main/hallway_ceiling_light_controller.gd" id="18_c0645"]
+[ext_resource type="PackedScene" uid="uid://c07h0vxixf13c" path="res://scenes/level/hallway_scenes/hallway_ceiling_light.tscn" id="18_paav0"]
 [ext_resource type="PackedScene" uid="uid://nglt6fssvyda" path="res://scenes/main/key_box.tscn" id="23_cear2"]
 [ext_resource type="PackedScene" uid="uid://bpcv6qr1m0las" path="res://scenes/main/security_cameras.tscn" id="24_enka8"]
 [ext_resource type="PackedScene" uid="uid://bbh22n4d61qy4" path="res://scenes/level/drone/drone_crashed.tscn" id="25_cear2"]
@@ -150,6 +154,14 @@ size = Vector3(0.2, 4.5, 3.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ibuok"]
 size = Vector3(13.470428, 3.7944946, 2.4040527)
+
+[sub_resource type="Resource" id="Resource_c0645"]
+script = ExtResource("9_paav0")
+min_flicker_time = 0.1
+max_flicker_time = 0.6
+on_off_ratio = 0.65
+flicker_sound = ExtResource("8_clapa")
+sound_max_distance = 12.0
 
 [sub_resource type="Curve3D" id="Curve3D_sjh2e"]
 closed = true
@@ -424,6 +436,7 @@ bus = &"Prison Reverb"
 
 [node name="BasicCell" parent="DecorativeCells" unique_id=1794459732 instance=ExtResource("5_lr8yr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.190641, 0, 7.0370703)
+flicker_enabled = true
 
 [node name="BasicCell2" parent="DecorativeCells" unique_id=1690983590 instance=ExtResource("5_lr8yr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.382, 0, 7.0370703)
@@ -439,6 +452,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -50,
 
 [node name="BasicCell6" parent="DecorativeCells" unique_id=1264963412 instance=ExtResource("5_lr8yr")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -50, 0, 0.7109437)
+flicker_enabled = true
+flicker_profile = SubResource("Resource_c0645")
 
 [node name="BasicCell7" parent="DecorativeCells" unique_id=494955677 instance=ExtResource("5_lr8yr")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -50, 0, -5.480056)
@@ -472,7 +487,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.900126, 2.5842257, 16.868
 curve = SubResource("Curve3D_sjh2e")
 
 [node name="DronePathFollow" type="PathFollow3D" parent="DronePath3D" unique_id=1229399425]
-transform = Transform3D(0.9995794, 0, -0.028742354, 0, 0.9999961, 0, 0.028742334, 0, 0.99958014, 1.7603168, -0.24000001, 0.076963425)
+transform = Transform3D(0.99957806, 0, -0.028742315, 0, 0.9999961, 0, 0.028742295, 0, 0.9995788, 1.7603168, -0.24000001, 0.076963425)
 rotation_mode = 2
 script = ExtResource("7_w1ksv")
 
@@ -492,6 +507,72 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -24.
 [node name="DroneCrashed" parent="." unique_id=380481146 instance=ExtResource("25_cear2")]
 transform = Transform3D(0.46722606, 0.21907333, -0.8565667, -0.2634287, 0.95930743, 0.10165925, 0.84398186, 0.17814639, 0.5059235, -44.27751, 0.30476826, -10.585311)
 visible = false
+
+[node name="HallwayCeilingLights" type="Node3D" parent="." unique_id=448033947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3141687)
+visible = false
+script = ExtResource("18_c0645")
+light_energy = 0.15
+
+[node name="HallwayCeilingLight1" parent="HallwayCeilingLights" unique_id=1518780567 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1790266, 4.2524395, 0)
+
+[node name="HallwayCeilingLight2" parent="HallwayCeilingLights" unique_id=814425051 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4009085, 4.2524395, 0)
+
+[node name="HallwayCeilingLight3" parent="HallwayCeilingLights" unique_id=1295531293 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.849729, 4.2524395, 0)
+
+[node name="HallwayCeilingLight4" parent="HallwayCeilingLights" unique_id=1526816819 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23.27705, 4.2524395, 0)
+
+[node name="HallwayCeilingLight5" parent="HallwayCeilingLights" unique_id=1046193405 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -33.193115, 4.2524395, 0)
+
+[node name="HallwayCeilingLight6" parent="HallwayCeilingLights" unique_id=37770335 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38.46374, 4.2524395, -10.057701)
+
+[node name="HallwayCeilingLight7" parent="HallwayCeilingLights" unique_id=1597792400 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38.46374, 4.2524395, 16.730602)
+
+[node name="HallwayCeilingLight8" parent="HallwayCeilingLights" unique_id=1004555408 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.50275, 4.2524395, 16.730602)
+
+[node name="HallwayCeilingLight9" parent="HallwayCeilingLights" unique_id=2044155690 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.822533, 4.2524395, -16.827305)
+
+[node name="HallwayCeilingLight10" parent="HallwayCeilingLights" unique_id=250497244 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.0858345, 4.2524395, -16.827305)
+
+[node name="HallwayCeilingLight11" parent="HallwayCeilingLights" unique_id=1204172097 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.097427, 4.2524395, -16.827305)
+
+[node name="HallwayCeilingLight12" parent="HallwayCeilingLights" unique_id=800181948 instance=ExtResource("18_paav0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.9409904, 4.2524395, -16.827305)
+
+[node name="HallwayCeilingLight13" parent="HallwayCeilingLights" unique_id=1909578431 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.743507, 4.2524395, -10.928076)
+
+[node name="HallwayCeilingLight14" parent="HallwayCeilingLights" unique_id=1284587505 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.743507, 4.2524395, -2.0308788)
+
+[node name="HallwayCeilingLight15" parent="HallwayCeilingLights" unique_id=98387491 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.966785, 4.2524395, -6.3344145)
+
+[node name="HallwayCeilingLight16" parent="HallwayCeilingLights" unique_id=1417827321 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.25082, 4.2524395, -6.3827686)
+
+[node name="HallwayCeilingLight17" parent="HallwayCeilingLights" unique_id=436267610 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.25082, 4.2524395, 3.433161)
+
+[node name="HallwayCeilingLight18" parent="HallwayCeilingLights" unique_id=1628509463 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.25082, 4.2524395, 13.007319)
+
+[node name="HallwayCeilingLight19" parent="HallwayCeilingLights" unique_id=1031471502 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.28048, 4.2524395, 13.007319)
+
+[node name="HallwayCeilingLight20" parent="HallwayCeilingLights" unique_id=1669859002 instance=ExtResource("18_paav0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.280476, 4.2524395, 6.4311323)
 
 [connection signal="body_entered" from="PlayerTriggerzone" to="PlayerTriggerzone" method="_on_body_entered"]
 [connection signal="player_detected" from="DronePath3D/DronePathFollow/Drone" to="DronePath3D/DronePathFollow" method="_on_drone_player_detected"]

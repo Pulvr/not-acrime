@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b5cu28kvq53li"]
 
+[ext_resource type="Script" uid="uid://cswta02ullkex" path="res://scenes/main/basic_cell.gd" id="1_7v2op"]
 [ext_resource type="Material" uid="uid://bavd7n76h8y4g" path="res://textures/materials/concrete_floor.tres" id="1_l154f"]
 [ext_resource type="Material" uid="uid://q41k8wfscbrq" path="res://textures/materials/concrete_wall.tres" id="2_vg21k"]
 [ext_resource type="PackedScene" uid="uid://bsttoujhhgchj" path="res://scenes/level/cell_assets/ceiling_light.tscn" id="3_46j4o"]
@@ -8,7 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://bwydqnnjb3cfv" path="res://scenes/level/cell_assets/usable_sink.tscn" id="6_sdd24"]
 [ext_resource type="PackedScene" uid="uid://cfwklur56h5xj" path="res://models/cell_bars.glb" id="7_fah78"]
 [ext_resource type="PackedScene" uid="uid://ccgmst8510vwd" path="res://models/cell_door.glb" id="8_08uji"]
+[ext_resource type="Script" uid="uid://bkywtrotdaw56" path="res://scenes/main/light_flicker.gd" id="9_46j4o"]
 [ext_resource type="AudioStream" uid="uid://bvtf6lha4ciwx" path="res://sounds/sfx/nac-sfx-lvl1-lamp-on.ogg" id="9_vg21k"]
+[ext_resource type="Resource" uid="uid://d8wprc3i7oet" path="res://resources/scripts/default_flicker_profile.tres" id="11_sdd24"]
+[ext_resource type="Material" uid="uid://criplycaauo8l" path="res://textures/materials/emissive_mat_off.tres" id="12_fah78"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qt20n"]
 size = Vector3(6, 0.2, 10)
@@ -34,7 +38,9 @@ size = Vector3(0.2, 4.5, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_be874"]
 size = Vector3(0.27841797, 4, 10)
 
-[node name="BasicCell" type="Node3D" unique_id=1794459732]
+[node name="BasicCell" type="Node3D" unique_id=1794459732 node_paths=PackedStringArray("light_flicker")]
+script = ExtResource("1_7v2op")
+light_flicker = NodePath("CellLightRig")
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1550343445]
 
@@ -88,9 +94,6 @@ mesh = SubResource("BoxMesh_eewas")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010791063, 0, 0)
 shape = SubResource("BoxShape3D_be874")
 
-[node name="CeilingLight" parent="." unique_id=1823199513 instance=ExtResource("3_46j4o")]
-transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 0, 4.2, 0)
-
 [node name="Bunkbed" parent="." unique_id=259086937 instance=ExtResource("4_7v2op")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.1, 0.1, -2.3)
 
@@ -106,8 +109,31 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.49
 [node name="CellDoor" parent="." unique_id=1660964143 groups=["door"] instance=ExtResource("8_08uji")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.015695, 0, -4.918)
 
-[node name="LampSoundCell" type="AudioStreamPlayer3D" parent="." unique_id=1653342255]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0008607507, 3.9846072, 0.06380722)
+[node name="CeilingLight" parent="." unique_id=1823199513 instance=ExtResource("3_46j4o")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 0, 4.2, 0)
+
+[node name="CellLightRig" type="Node3D" parent="." unique_id=310656788 node_paths=PackedStringArray("ambient_lamp_sound", "ceiling_light_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.72, 0)
+script = ExtResource("9_46j4o")
+profile = ExtResource("11_sdd24")
+ambient_lamp_sound = NodePath("LampSoundCell")
+ceiling_light_node = NodePath("../CeilingLight")
+off_tube_material = ExtResource("12_fah78")
+
+[node name="BasicCellLight1" type="OmniLight3D" parent="CellLightRig" unique_id=1039804835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
+light_color = Color(1.3319168, 1.3528494, 1.3528494, 1)
+shadow_enabled = true
+shadow_blur = 10.0
+
+[node name="BasicCellLight2" type="OmniLight3D" parent="CellLightRig" unique_id=1258870495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4)
+light_color = Color(1.3319168, 1.3528494, 1.3528494, 1)
+shadow_enabled = true
+shadow_blur = 10.0
+
+[node name="LampSoundCell" type="AudioStreamPlayer3D" parent="CellLightRig" unique_id=1653342255]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.25, 0)
 stream = ExtResource("9_vg21k")
 volume_db = -16.327
 autoplay = true

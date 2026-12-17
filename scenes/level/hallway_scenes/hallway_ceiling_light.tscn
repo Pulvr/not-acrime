@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c07h0vxixf13c"]
+
+[ext_resource type="PackedScene" uid="uid://bsttoujhhgchj" path="res://scenes/level/cell_assets/ceiling_light.tscn" id="1_ds8kw"]
+[ext_resource type="AudioStream" uid="uid://bvtf6lha4ciwx" path="res://sounds/sfx/nac-sfx-lvl1-lamp-on.ogg" id="2_tt468"]
+
+[node name="HallwayCeilingLight" type="Node3D" unique_id=1518780567]
+
+[node name="CeilingLight" parent="." unique_id=1823199513 instance=ExtResource("1_ds8kw")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 0, 0, 0)
+
+[node name="BasicCellLight1" type="OmniLight3D" parent="." unique_id=576118810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7606743, 1.4)
+light_color = Color(1.3319168, 1.3528494, 1.3528494, 1)
+light_energy = 0.2
+light_specular = 0.1
+shadow_blur = 10.0
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 20.0
+
+[node name="BasicCellLight2" type="OmniLight3D" parent="." unique_id=469030157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7606743, -1.4)
+light_color = Color(1.3319168, 1.3528494, 1.3528494, 1)
+light_energy = 0.2
+light_specular = 0.1
+shadow_enabled = true
+shadow_blur = 10.0
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 20.0
+
+[node name="LampSoundCell" type="AudioStreamPlayer3D" parent="." unique_id=1972626492]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -0.5311039, 0)
+stream = ExtResource("2_tt468")
+volume_db = -16.327
+autoplay = true
+bus = &"Prison Reverb"
