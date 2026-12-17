@@ -31,7 +31,9 @@ DebugController="*res://debug_controller.gd"
 directories/dch_directory={
 "Prisoner": "res://resources/dialog/character/Prisoner.dch",
 "char_blue": "res://resources/dialog/character/char_blue.dch",
+"char_green": "res://resources/dialog/character/char_green.dch",
 "char_orange": "res://resources/dialog/character/char_orange.dch",
+"char_purple": "res://resources/dialog/character/char_purple.dch",
 "char_red": "res://resources/dialog/character/char_red.dch"
 }
 directories/dtl_directory={
@@ -42,10 +44,12 @@ directories/dtl_directory={
 "door_lock_minigame_failed_timeline": "res://resources/dialog/timeline/door_lock_minigame_failed_timeline.dtl",
 "drone_detect_timeline": "res://resources/dialog/hints/drone_detect_timeline.dtl",
 "gate_key_removed_timeline": "res://resources/dialog/hints/gate_key_removed_timeline.dtl",
+"green_timeline": "res://resources/dialog/character/green_timeline.dtl",
 "item_received_timeline": "res://resources/dialog/hints/item_received_timeline.dtl",
 "orange_key_removed_timeline": "res://resources/dialog/hints/orange_key_removed_timeline.dtl",
 "orange_timeline": "res://resources/dialog/character/orange_timeline.dtl",
 "pillow_timeline": "res://resources/dialog/hints/pillow_timeline.dtl",
+"purple_timeline": "res://resources/dialog/character/purple_timeline.dtl",
 "rusty_key_removed_timeline": "res://resources/dialog/hints/rusty_key_removed_timeline.dtl",
 "toilet_minigame_timeline": "res://resources/dialog/timeline/toilet_minigame_timeline.dtl",
 "welcome_timeline": "res://resources/dialog/timeline/welcome_timeline.dtl"

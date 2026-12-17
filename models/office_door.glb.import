@@ -2097,7 +2097,7 @@ _subresources={
 },
 "Door_Open": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://animations/Door_Open.res",
+"save_to_file/fallback_path": "res://animations/guard_door_open.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dw8s6qhebirlp",
 "settings/loop_mode": 0,

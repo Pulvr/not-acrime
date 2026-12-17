@@ -1,0 +1,10 @@
+label first_encounter
+char_purple: I knew you would get us out the moment I saw you for the first time.
+char_purple: The key to this cell is not far from here, it should be inside a small wooden box.
+char_purple: Get me the box! I can do the rest myself.
+label cell_open
+They open the cell by themselves
+char_purple: I told you I still got it in me. Now all that is left is to get out of this prison once and for all.
+char_purple: I will leave this to you, so give it your best. If you need any kind of help, I am still here.
+label exit_open
+char_purple: You are as witted as I thought you might be. Now then, let us leave!

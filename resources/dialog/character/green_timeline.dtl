@@ -1,0 +1,11 @@
+They seem to be meditating
+char_green: ...
+char_green: Magnificent! Truly magnificent, how you wander through these halls, trying to leave this place.
+char_green: Oh, do not worry about me, I am quite content with my current condition.
+char_green: This place allows my mind to wander, imagine a better world and what we could do achieve it for every living being.
+char_green: Focus on freeing everyone else, I can survive even these concrete walls.
+label cell_open
+char_green: Even my cell, opened with ease.
+char_green: Thank you. Allow me to stay here for a moment longer to make my peace with this room.
+label exit_open
+char_green: It is time then.
