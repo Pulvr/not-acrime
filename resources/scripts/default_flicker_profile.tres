@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FlickerProfile" format=3 uid="uid://d8wprc3i7oet"]
+
+[ext_resource type="AudioStream" uid="uid://ba3u72lkuprx1" path="res://sounds/sfx/nac-sfx-lvl1-lamp-flacker-2.ogg" id="1_1hpct"]
+[ext_resource type="Script" uid="uid://vj034upfk05n" path="res://scenes/main/flicker_profile.gd" id="1_vq0am"]
+
+[resource]
+script = ExtResource("1_vq0am")
+min_flicker_time = 0.2
+max_flicker_time = 2.0
+on_off_ratio = 0.95
+flicker_sound = ExtResource("1_1hpct")
